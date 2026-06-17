@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tushar Patil | AI Portfolio</title>
+  <meta name="description" content="Portfolio of Tushar Patil — building production-ready RAG pipelines, LLM chatbots, and ML APIs for startups.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0F;
+      --surface: #12121A;
+      --card: #16162A;
+      --card-2: #1B1B33;
+      --text: #F5F7FF;
+      --muted: #A6ABC8;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #6C63FF;
+      --accent-soft: #A78BFA;
+      --teal: #2DD4BF;
+      --danger: #F87171;
+      --success: #4ADE80;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --container: 1180px;
+      --nav-height: 84px;
+      --transition: 220ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(108, 99, 255, 0.12), transparent 30%),
+        radial-gradient(circle at 82% 14%, rgba(45, 212, 191, 0.09), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0)),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.32), transparent 85%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 112px 0;
+      position: relative;
+    }
+
+    .section.reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .section.reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #DDE6FF;
+      font-size: 0.94rem;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .section-head span {
+      display: inline-block;
+      color: var(--accent-soft);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 10, 15, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-dot {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #D2D6EF;
+      font-size: 0.96rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: transform var(--transition), border-color var(--transition), background-color var(--transition), box-shadow var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5A54E6);
+      box-shadow: 0 14px 30px rgba(108, 99, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 18px 36px rgba(108, 99, 255, 0.34);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+      color: #E8EBFF;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(167, 139, 250, 0.5);
+      background: rgba(167, 139, 250, 0.07);
+    }
+
+    .btn-glow {
+      animation: glowPulse 2.6s ease-in-out infinite;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--nav-height) + 54px) 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(10px);
+      opacity: 0.75;
+      animation: orbPulse 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero-orb.one {
+      width: 360px;
+      height: 360px;
+      top: 90px;
+      left: 6%;
+      background: radial-gradient(circle, rgba(108, 99, 255, 0.48) 0%, rgba(108, 99, 255, 0.16) 36%, rgba(108, 99, 255, 0) 70%);
+    }
+
+    .hero-orb.two {
+      width: 440px;
+      height: 440px;
+      right: 5%;
+      top: 120px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(167, 139, 250, 0.15) 34%, rgba(45, 212, 191, 0) 72%);
+      animation-delay: -2s;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.72s ease forwards;
+      animation-delay: calc(var(--delay, 0) * 0.1s);
+    }
+
+    .status-dot,
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.12);
+      flex: 0 0 auto;
+    }
+
+    .hero h1 {
+      max-width: 840px;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .status-bar {
+      width: min(100%, 760px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(108, 99, 255, 0.05));
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      color: #E6FFFB;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .status-bar strong {
+      font-weight: 600;
+    }
+
+    .hero-metrics {
+      width: min(100%, 840px);
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: #B8BFDF;
+      z-index: 2;
+      opacity: 0.86;
+    }
+
+    .mouse {
+      width: 28px;
+      height: 46px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mouse::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 4px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      animation: scrollDot 1.8s ease-in-out infinite;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card,
+    .experience-card,
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108, 99, 255, 0.45);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-preview {
+      position: relative;
+      min-height: 245px;
+      padding: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .project-preview::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 82px;
+      background: linear-gradient(180deg, rgba(10, 10, 15, 0), rgba(10, 10, 15, 0.32));
+      pointer-events: none;
+    }
+
+    .preview-rag {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(167, 139, 250, 0.2), transparent 26%),
+        linear-gradient(135deg, #181434, #231847 54%, #14101F);
+    }
+
+    .preview-chat {
+      background:
+        radial-gradient(circle at 84% 12%, rgba(45, 212, 191, 0.18), transparent 24%),
+        linear-gradient(135deg, #0E1835, #13244C 54%, #0D1327);
+    }
+
+    .preview-bars {
+      background:
+        radial-gradient(circle at 78% 18%, rgba(45, 212, 191, 0.16), transparent 26%),
+        linear-gradient(135deg, #0E231A, #123026 54%, #0B1713);
+    }
+
+    .preview-roc {
+      background:
+        radial-gradient(circle at 80% 16%, rgba(248, 113, 113, 0.18), transparent 28%),
+        linear-gradient(135deg, #2D1217, #3A141B 54%, #1C0C11);
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FDFEFF;
+      z-index: 2;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .preview-badge.live {
+      background: rgba(108, 99, 255, 0.2);
+    }
+
+    .preview-badge.agentic {
+      background: rgba(45, 212, 191, 0.16);
+    }
+
+    .preview-badge.danger {
+      background: rgba(248, 113, 113, 0.16);
+      color: #FFD8D8;
+    }
+
+    .preview-stack {
+      position: absolute;
+      inset: 0;
+      padding: 68px 22px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .browser-mock {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(9, 10, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .browser-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .browser-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .browser-url {
+      min-width: 0;
+      flex: 1;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #DCE4FF;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-body {
+      padding: 16px;
+    }
+
+    .ui-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F3F5FF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .interview-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .resume-panel,
+    .question-panel,
+    .support-sidebar,
+    .support-main {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .resume-panel {
+      padding: 14px;
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+    }
+
+    .resume-lines {
+      display: grid;
+      gap: 10px;
+    }
+
+    .resume-lines span {
+      display: block;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(167, 139, 250, 0.5));
+    }
+
+    .resume-lines span:nth-child(1) { width: 88%; }
+    .resume-lines span:nth-child(2) { width: 68%; }
+    .resume-lines span:nth-child(3) { width: 80%; }
+    .resume-lines span:nth-child(4) { width: 58%; }
+
+    .upload-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: rgba(108, 99, 255, 0.18);
+      color: #F4F2FF;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .question-panel {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .question-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #EAF0FF;
+      font-size: 0.87rem;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .question-card.accent {
+      background: rgba(45, 212, 191, 0.12);
+      color: #D9FFF9;
+    }
+
+    .support-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .support-sidebar {
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .sidebar-chip,
+    .order-status {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #E6EDFF;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .order-status {
+      background: rgba(45, 212, 191, 0.12);
+      color: #D8FFF8;
+    }
+
+    .support-main {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .support-bubble {
+      max-width: 88%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .support-bubble.user {
+      justify-self: end;
+      background: rgba(108, 99, 255, 0.16);
+      color: #F2F3FF;
+    }
+
+    .support-bubble.bot {
+      justify-self: start;
+      background: rgba(255, 255, 255, 0.05);
+      color: #DDE7FF;
+    }
+
+    .doc-layout,
+    .reco-layout,
+    .commerce-layout {
+      display: grid;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .doc-layout {
+      grid-template-columns: 0.88fr 1.12fr;
+    }
+
+    .doc-sidebar,
+    .doc-answer,
+    .reco-headline,
+    .product-grid-shell,
+    .commerce-panel,
+    .commerce-chat {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .doc-sidebar,
+    .doc-answer,
+    .reco-headline,
+    .product-grid-shell,
+    .commerce-panel,
+    .commerce-chat {
+      padding: 14px;
+    }
+
+    .doc-sidebar {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .doc-pill,
+    .commerce-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #E4EAFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .doc-answer {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .answer-line {
+      display: block;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(45, 212, 191, 0.52));
+    }
+
+    .answer-line.short { width: 54%; }
+    .answer-line.mid { width: 72%; }
+    .answer-line.long { width: 92%; }
+
+    .answer-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(45, 212, 191, 0.12);
+      color: #D6FFF7;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .reco-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .reco-headline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #F3F5FF;
+      font-size: 0.9rem;
+    }
+
+    .reco-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      color: #D4FFF7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .product-grid-shell {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .product-tile {
+      min-height: 92px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      align-content: space-between;
+      gap: 8px;
+    }
+
+    .product-thumb {
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(108, 99, 255, 0.18));
+    }
+
+    .product-line {
+      display: block;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .product-line.short { width: 58%; }
+
+    .commerce-layout {
+      grid-template-columns: 0.82fr 1.18fr;
+    }
+
+    .commerce-panel {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .commerce-chat {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .commerce-bubble {
+      max-width: 90%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .commerce-bubble.user {
+      justify-self: end;
+      background: rgba(108, 99, 255, 0.16);
+      color: #F3F2FF;
+    }
+
+    .commerce-bubble.bot {
+      justify-self: start;
+      background: rgba(255, 255, 255, 0.05);
+      color: #DDE7FF;
+    }
+
+    .rag-flow {
+      width: 100%;
+      display: grid;
+      gap: 18px;
+    }
+
+    .doc-line {
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(167, 139, 250, 0.62));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      animation: shimmer 3.5s linear infinite;
+      background-size: 200% 100%;
+    }
+
+    .doc-line.one { width: 78%; }
+    .doc-line.two { width: 60%; animation-delay: -0.6s; }
+    .doc-line.three { width: 88%; animation-delay: -1.2s; }
+
+    .rag-connector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .qa-node {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #F8F9FF;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .flow-line {
+      flex: 1;
+      height: 2px;
+      position: relative;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(45, 212, 191, 0.8));
+    }
+
+    .flow-line::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid var(--teal);
+      border-right: 2px solid var(--teal);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .chat-bubbles {
+      width: 100%;
+      display: grid;
+      gap: 12px;
+      align-content: center;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .bubble.user {
+      justify-self: end;
+      background: rgba(108, 99, 255, 0.16);
+      color: #F1F2FF;
+    }
+
+    .bubble.bot {
+      justify-self: start;
+      background: rgba(255, 255, 255, 0.06);
+      color: #DCE6FF;
+    }
+
+    .bar-chart {
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 22px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 16px 16px 8px 8px;
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.95), rgba(45, 212, 191, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: height 350ms ease, transform 350ms ease, filter 350ms ease;
+    }
+
+    .bar:nth-child(1) { height: 42%; }
+    .bar:nth-child(2) { height: 58%; }
+    .bar:nth-child(3) { height: 74%; }
+    .bar:nth-child(4) { height: 64%; }
+    .bar:nth-child(5) { height: 88%; }
+
+    .project-card:hover .bar:nth-child(1) { height: 54%; }
+    .project-card:hover .bar:nth-child(2) { height: 70%; }
+    .project-card:hover .bar:nth-child(3) { height: 86%; }
+    .project-card:hover .bar:nth-child(4) { height: 76%; }
+    .project-card:hover .bar:nth-child(5) { height: 100%; }
+    .project-card:hover .bar {
+      transform: translateY(-4px);
+      filter: brightness(1.08);
+    }
+
+    .roc-shell {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, #1B0E14 0 54%, transparent 55%),
+        conic-gradient(var(--danger) 0 345.6deg, rgba(255, 255, 255, 0.08) 345.6deg 360deg);
+      box-shadow:
+        0 0 0 12px rgba(248, 113, 113, 0.08),
+        inset 0 0 36px rgba(248, 113, 113, 0.12);
+    }
+
+    .roc-inner {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(10, 10, 15, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: inset 0 0 24px rgba(248, 113, 113, 0.08);
+    }
+
+    .roc-inner strong {
+      display: block;
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .roc-inner span {
+      font-size: 0.78rem;
+      color: #EFC3C3;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-content {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .project-content h3 {
+      font-size: 1.34rem;
+      line-height: 1.2;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .tag-row,
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag,
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: #DEE4FF;
+      font-size: 0.92rem;
+      transition: transform var(--transition), border-color var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .skill-chip.highlight {
+      background: rgba(108, 99, 255, 0.16);
+      border-color: rgba(108, 99, 255, 0.32);
+      color: #F3F0FF;
+    }
+
+    .skill-chip:hover,
+    .tag:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.42);
+      background: rgba(108, 99, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(108, 99, 255, 0.14);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    .inline-link {
+      color: #E8E9FF;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    .inline-link:hover {
+      color: var(--accent-soft);
+      transform: translateX(2px);
+    }
+
+    .experience-card {
+      padding: 34px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(108, 99, 255, 0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    }
+
+    .experience-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 22px;
+    }
+
+    .experience-head h3 {
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .experience-head span,
+    .experience-head p {
+      color: var(--muted);
+    }
+
+    .experience-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      color: #E9EDFF;
+    }
+
+    .experience-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .experience-list strong {
+      color: var(--accent-soft);
+      flex: 0 0 auto;
+    }
+
+    .contact-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 420px;
+    }
+
+    .contact-orb {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108, 99, 255, 0.34) 0%, rgba(45, 212, 191, 0.16) 34%, rgba(108, 99, 255, 0) 72%);
+      filter: blur(18px);
+      animation: orbPulse 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .contact-card {
+      width: min(100%, 760px);
+      position: relative;
+      z-index: 1;
+      padding: 44px 34px;
+      text-align: center;
+      background: rgba(18, 18, 26, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .contact-card h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      max-width: 620px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-phone {
+      flex-basis: 100%;
+      display: none;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .contact-phone.is-visible {
+      display: flex;
+    }
+
+    .contact-phone a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #E8EBFF;
+      font-weight: 600;
+    }
+
+    .footer {
+      padding: 28px 0 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #AEB4D2;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes orbPulse {
+      0%, 100% {
+        transform: scale(1) translate3d(0, 0, 0);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.08) translate3d(0, -10px, 0);
+        opacity: 0.96;
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 rgba(108, 99, 255, 0), 0 14px 30px rgba(108, 99, 255, 0.24);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(108, 99, 255, 0.24), 0 16px 34px rgba(108, 99, 255, 0.34);
+      }
+    }
+
+    @keyframes scrollDot {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        gap: 18px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-height: 76px;
+        --radius: 22px;
+      }
+
+      .container {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .section {
+        padding: 86px 0;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .interview-layout,
+      .support-layout,
+      .doc-layout,
+      .commerce-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid-shell {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-actions {
+        gap: 10px;
+      }
+
+      .nav-actions .btn-glow {
+        min-height: 46px;
+        padding: 0 16px;
+      }
+
+      .nav-inner {
+        position: relative;
+      }
+
+      .nav-links.is-open {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 20px;
+        background: rgba(18, 18, 26, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .hero {
+        padding-top: calc(var(--nav-height) + 36px);
+        align-items: flex-start;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 12vw, 4.2rem);
+      }
+
+      .hero-actions,
+      .contact-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .metric strong {
+        font-size: 1.2rem;
+      }
+
+      .project-preview {
+        min-height: 220px;
+      }
+
+      .experience-card,
+      .contact-card {
+        padding: 28px 22px;
+      }
+
+      .scroll-indicator {
+        bottom: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+
+      .section.reveal,
+      .hero-reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" aria-label="Tushar Patil portfolio home">Tushar Patil<span class="logo-dot">.</span></a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-orb one" aria-hidden="true"></div>
+      <div class="hero-orb two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-reveal" style="--delay: 1;">I build AI systems that actually work in production</h1>
+
+          <p class="hero-reveal" style="--delay: 2;">
+            RAG pipelines · LLM chatbots · ML APIs — for startups that need fast, reliable AI without the enterprise overhead.
+          </p>
+
+          <div class="hero-actions hero-reveal" style="--delay: 3;">
+            <a class="btn btn-primary" href="#work">See my work</a>
+            <a class="btn btn-outline" href="./Tushar-Patil-Resume.pdf" download="Tushar-Patil-Resume.pdf">Download resume</a>
+          </div>
+
+          <div class="hero-metrics hero-reveal" style="--delay: 5;">
+            <div class="metric">
+              <strong>7</strong>
+              <span>featured AI projects</span>
+            </div>
+            <div class="metric">
+              <strong>0.96</strong>
+              <span>ROC-AUC (best model)</span>
+            </div>
+            <div class="metric">
+              <strong>5mo</strong>
+              <span>industry internship</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-indicator" href="#work" aria-label="Scroll to work section">
+        <span class="mouse" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="section reveal" id="work">
+      <div class="container">
+        <div class="section-head">
+          <span>Work</span>
+          <h2>Selected projects built for real-world AI workflows</h2>
+          <p>From RAG interview systems to customer support agents and predictive ML pipelines, these are the projects where model quality, UX, and production practicality had to align.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-preview preview-rag">
+              <div class="preview-badge live">Live</div>
+              <div class="preview-stack">
+                <div class="browser-mock" aria-hidden="true">
+                  <div class="browser-top">
+                    <div class="browser-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="browser-url">raginterviewer.netlify.app</div>
+                  </div>
+                  <div class="browser-body interview-layout">
+                    <div class="resume-panel">
+                      <span class="ui-label">InterviewIQ</span>
+                      <div class="resume-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <div class="upload-chip">Resume-based practice</div>
+                    </div>
+                    <div class="question-panel">
+                      <div class="question-card">Tell me about a project where you solved a real problem.</div>
+                      <div class="question-card">How would you explain your strengths for this role?</div>
+                      <div class="question-card accent">Follow-up questions adjust to the background you share.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>InterviewIQ</h3>
+                <p>InterviewIQ helps job seekers practice with interview sessions that feel personal instead of generic. It looks at the background and role details a user shares, then builds relevant questions and follow-ups so the practice feels closer to a real conversation.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">FastAPI</span>
+                <span class="tag">ChromaDB</span>
+                <span class="tag">React</span>
+                <span class="tag">sentence-transformers</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://raginterviewer.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/RAG-Interviewer" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-chat">
+              <div class="preview-badge agentic">Support</div>
+              <div class="preview-stack">
+                <div class="browser-mock" aria-hidden="true">
+                  <div class="browser-top">
+                    <div class="browser-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="browser-url">supportflowai.netlify.app</div>
+                  </div>
+                  <div class="browser-body support-layout">
+                    <div class="support-sidebar">
+                      <span class="ui-label">SupportFlow</span>
+                      <div class="order-status">Order #1048 • Out for delivery</div>
+                      <div class="sidebar-chip">Returns and refunds</div>
+                      <div class="sidebar-chip">Product suggestions</div>
+                    </div>
+                    <div class="support-main">
+                      <div class="support-bubble user">Where is my latest order?</div>
+                      <div class="support-bubble bot">It is on the way and expected today before 7 PM.</div>
+                      <div class="support-bubble user">Can you also help me start a return?</div>
+                      <div class="support-bubble bot">Yes, I can guide you through the return in the same chat.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>SupportFlow</h3>
+                <p>SupportFlow is a customer help experience built to make common support tasks feel quick and easy. It lets shoppers ask about orders, returns, and products in a simple chat, then guides them to the right answer using their account and order details behind the scenes.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">FastAPI</span>
+                <span class="tag">Groq LLM</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Tool-calling</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://supportflowai.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/SupportFlow" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-rag">
+              <div class="preview-badge live">Knowledge</div>
+              <div class="preview-stack">
+                <div class="browser-mock" aria-hidden="true">
+                  <div class="browser-top">
+                    <div class="browser-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="browser-url">Document Q&amp;A System</div>
+                  </div>
+                  <div class="browser-body doc-layout">
+                    <div class="doc-sidebar">
+                      <span class="ui-label">Upload docs</span>
+                      <div class="doc-pill">Policies and manuals</div>
+                      <div class="doc-pill">Reports and notes</div>
+                      <div class="doc-pill">Searchable answers</div>
+                    </div>
+                    <div class="doc-answer">
+                      <div class="answer-line long"></div>
+                      <div class="answer-line mid"></div>
+                      <div class="answer-line long"></div>
+                      <div class="answer-card">Answers stay connected to the uploaded material instead of guessing from scratch.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>RAG-Powered Document Q&amp;A System</h3>
+                <p>This project turns long documents into a simple question-and-answer experience. A user can upload information, ask what they need in plain language, and get responses that stay grounded in the source material rather than vague summaries.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Document search</span>
+                <span class="tag">Q&amp;A UX</span>
+                <span class="tag">Grounded answers</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/RAG-Powered-Document-Q-A-System" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-bars">
+              <div class="preview-stack">
+                <div class="bar-chart" aria-hidden="true">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>Retail Sales Forecasting</h3>
+                <p>This project helps estimate future sales so a business can plan stock and operations with more confidence. It studies past buying patterns, seasonal changes, and product movement to give a clearer picture of what demand may look like next.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Trend analysis</span>
+                <span class="tag">Demand planning</span>
+                <span class="tag">Retail insights</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/Retail-sales-forecasting" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-roc">
+              <div class="preview-badge danger">0.960 AUC</div>
+              <div class="preview-stack">
+                <div class="roc-shell" aria-hidden="true">
+                  <div class="roc-inner">
+                    <div>
+                      <strong>96%</strong>
+                      <span>ROC-AUC</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>Customer Churn Prediction</h3>
+                <p>This project focuses on spotting which customers may be at risk of leaving, early enough for a business to respond. It looks at behavior patterns and account signals to help teams prioritize retention efforts where they can have the biggest impact.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Retention strategy</span>
+                <span class="tag">Customer behavior</span>
+                <span class="tag">Risk scoring</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/Customer-churn-prediction-" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-chat">
+              <div class="preview-badge agentic">Personalized</div>
+              <div class="preview-stack">
+                <div class="browser-mock" aria-hidden="true">
+                  <div class="browser-top">
+                    <div class="browser-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="browser-url">Product Recommendation System</div>
+                  </div>
+                  <div class="browser-body reco-layout">
+                    <div class="reco-headline">
+                      <span class="ui-label">Suggested for you</span>
+                      <span class="reco-badge">Top picks</span>
+                    </div>
+                    <div class="product-grid-shell">
+                      <div class="product-tile">
+                        <div class="product-thumb"></div>
+                        <span class="product-line"></span>
+                        <span class="product-line short"></span>
+                      </div>
+                      <div class="product-tile">
+                        <div class="product-thumb"></div>
+                        <span class="product-line"></span>
+                        <span class="product-line short"></span>
+                      </div>
+                      <div class="product-tile">
+                        <div class="product-thumb"></div>
+                        <span class="product-line"></span>
+                        <span class="product-line short"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>Product Recommendation System</h3>
+                <p>This project is designed to make shopping feel more relevant by suggesting items a user is more likely to want. It uses browsing and preference patterns to surface better matches, helping people discover products faster and more naturally.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Personalization</span>
+                <span class="tag">Shopping journey</span>
+                <span class="tag">Discovery</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/Product-recomendation-system-" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-chat">
+              <div class="preview-badge agentic">Bilingual</div>
+              <div class="preview-stack">
+                <div class="browser-mock" aria-hidden="true">
+                  <div class="browser-top">
+                    <div class="browser-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="browser-url">Mumzworld Consumer Chatbot</div>
+                  </div>
+                  <div class="browser-body commerce-layout">
+                    <div class="commerce-panel">
+                      <span class="ui-label">Customer help</span>
+                      <div class="commerce-chip">Orders and returns</div>
+                      <div class="commerce-chip">English and Arabic</div>
+                      <div class="commerce-chip">Product support</div>
+                    </div>
+                    <div class="commerce-chat">
+                      <div class="commerce-bubble user">Track my latest order</div>
+                      <div class="commerce-bubble bot">Your order is on the way and will arrive today.</div>
+                      <div class="commerce-bubble user">هل يمكنني بدء عملية إرجاع؟</div>
+                      <div class="commerce-bubble bot">نعم، أستطيع مساعدتك بخطوات الإرجاع داخل نفس المحادثة.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3>Mumzworld Consumer Chatbot</h3>
+                <p>This chatbot was built to handle everyday support questions in a smoother way for online shoppers. It helps with order tracking, returns, and product questions while keeping the conversation natural for users in more than one language.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Customer support</span>
+                <span class="tag">Bilingual UX</span>
+                <span class="tag">Order help</span>
+              </div>
+              <div class="project-links">
+                <a class="inline-link" href="https://github.com/Tusharpatil1802/Mumzworld-consumer-chatbot" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span>Skills</span>
+          <h2>Tools I reach for when shipping AI products</h2>
+          <p>I focus on the practical layer between models and production: retrieval quality, API design, evals, data pipelines, and frontend delivery that makes the system usable.</p>
+        </div>
+
+        <div class="skills-grid">
+          <span class="skill-chip highlight">RAG Pipelines</span>
+          <span class="skill-chip highlight">LLM Integration</span>
+          <span class="skill-chip highlight">FastAPI</span>
+          <span class="skill-chip highlight">LangChain</span>
+          <span class="skill-chip highlight">ChromaDB</span>
+          <span class="skill-chip highlight">Prompt Engineering</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">MongoDB</span>
+          <span class="skill-chip">XGBoost</span>
+          <span class="skill-chip">Scikit-learn</span>
+          <span class="skill-chip">Groq API</span>
+          <span class="skill-chip">OpenAI API</span>
+          <span class="skill-chip">Sentence Transformers</span>
+          <span class="skill-chip">Pydantic</span>
+          <span class="skill-chip">React</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">Power BI</span>
+          <span class="skill-chip">Git</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <span>Experience</span>
+          <h2>Where I learned to make analytics usable</h2>
+        </div>
+
+        <article class="experience-card">
+          <div class="experience-head">
+            <div>
+              <h3>Data Science Intern at Compsoft Technologies</h3>
+              <p>Sep 2024 – Jan 2025</p>
+            </div>
+          </div>
+          <ul class="experience-list">
+            <li><strong>→</strong><span>Built automated reporting workflows reducing manual data prep for analytical dashboards</span></li>
+            <li><strong>→</strong><span>Developed interactive Power BI dashboards for cross-functional management reporting</span></li>
+            <li><strong>→</strong><span>Performed EDA and preprocessing pipelines on structured enterprise datasets</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="contact-orb" aria-hidden="true"></div>
+          <div class="contact-card">
+            <h2>Let's build something together</h2>
+            <p>Open to freelance AI projects — RAG systems, LLM chatbots, ML pipelines. Fast turnaround, clear communication.</p>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:tushardpatil2025@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+              <button class="btn btn-outline" id="phoneButton" type="button" aria-expanded="false" aria-controls="phoneReveal">Phone</button>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/tushar-patil-869043219/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-outline" href="https://github.com/Tusharpatil1802" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <div class="contact-phone" id="phoneReveal">
+                <a href="tel:8904639911">8904639911</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Built by Tushar Patil · Bangalore, India</div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const phoneButton = document.getElementById("phoneButton");
+    const phoneReveal = document.getElementById("phoneReveal");
+    const revealSections = document.querySelectorAll(".section.reveal");
+    const navAnchors = document.querySelectorAll('.nav a[href^="#"], .scroll-indicator[href^="#"], .hero-actions a[href^="#"]');
+
+    const updateNavbar = () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    };
+
+    updateNavbar();
+    window.addEventListener("scroll", updateNavbar, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    if (phoneButton && phoneReveal) {
+      phoneButton.addEventListener("click", () => {
+        const isVisible = phoneReveal.classList.toggle("is-visible");
+        phoneButton.setAttribute("aria-expanded", String(isVisible));
+      });
+    }
+
+    navLinks.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    navAnchors.forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const targetId = anchor.getAttribute("href");
+        if (!targetId || !targetId.startsWith("#")) return;
+        const target = document.querySelector(targetId);
+        if (!target) return;
+        event.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - (navbar.offsetHeight - 6);
+        window.scrollTo({ top: y, behavior: "smooth" });
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: "0px 0px -60px 0px"
+    });
+
+    revealSections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
